@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">PR Pak Tool</h1>
+  <h1 align="center">EJ Pak+Lua Tool</h1>
   <p align="center">
     <strong>A Cross-Platform Tool To Unpack and Repack Pak File of Multiple Games</strong>
   </p>

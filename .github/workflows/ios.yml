@@ -33,5 +33,5 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: PRPakTool-ipa
+          name: EJ-Pak-Lua-Tool-ipa
           path: ios/PRPakTool.ipa

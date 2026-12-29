@@ -4,7 +4,7 @@
 @implementation PRPakBridge
 
 + (NSString *)versionString {
-    return @"PR Pak Tool v1.20 — Ex_Jutt";
+    return @"EJ Pak+Lua Tool v1.20 — Ex_Jutt";
 }
 
 + (NSString *)unpackPak:(NSString *)pakPath output:(NSString *)outDir {

@@ -97,7 +97,7 @@ bool ParseArguments(char* Args[], int ACount, char** _Path)
 void PrintHeader()
 {
 	PRINT(PrintType_NONE, "=======================================\n");
-	PRINT(PrintType_NONE, "\t    PR Pak Tool v%d.%02d\n", MAJOR_VERSION, MINOR_VERSION);
+	PRINT(PrintType_NONE, "\t    EJ Pak+Lua Tool v%d.%02d\n", MAJOR_VERSION, MINOR_VERSION);
 	PRINT(PrintType_NONE, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
 	PRINT(PrintType_NONE, "\tFree Open Source Project\n");
 	PRINT(PrintType_NONE, "\t Developed By: Ex_Jutt\n");
