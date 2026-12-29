@@ -1,14 +1,19 @@
 #include "Handler/PakHandler.hpp"
+#include "../Packer/Packer.h"
+#include "../LuaBridge/LuaTool.h"
+#include <cstring>
 bool bShowLogs = false;
 
 
 char* Exe_Dir_Path = NULL;
 char* uOutputPath = NULL;
+char* g_OverrideDir = NULL;
 
 enum class UserRequest
 {
 	NONE = 0,
-	UNPACK_PAK
+	UNPACK_PAK,
+	REPACK_PAK
 };
 int HandleRequest(char* _Path, UserRequest Request)
 {
@@ -85,6 +90,7 @@ bool ParseArguments(char* Args[], int ACount, char** _Path)
 	}
 	GetArg(Args, ACount, "-output", true, &uOutputPath);
 
+		GetArg(Args, ACount, "--override", true, &g_OverrideDir);
 	return true;
 
 }
@@ -94,13 +100,13 @@ void PrintHeader()
 	PRINT(PrintType_NONE, "\t    PR Pak Tool v%d.%02d\n", MAJOR_VERSION, MINOR_VERSION);
 	PRINT(PrintType_NONE, "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
 	PRINT(PrintType_NONE, "\tFree Open Source Project\n");
-	PRINT(PrintType_NONE, "\t Developed By: 0xPrince\n");
+	PRINT(PrintType_NONE, "\t Developed By: Ex_Jutt\n");
 	PRINT(PrintType_NONE, "=======================================\n\n");
 }
 void PrintUsage()
 {
 	PRINT(PrintType_NONE, "\n[USAGE] - <PakFilePath> <options>(Optional)\n");
-	PRINT(PrintType_NONE, "Note: Currently Supports Pak Unpacking Only\n");
+	PRINT(PrintType_NONE, "Note: Supports Unpack / Repack / Lua Edit / Compile / Decompile\n");
 	PRINT(PrintType_NONE, "--------------Options--------------\n");
 	PRINT(PrintType_NONE, " -verbose\tShows Process Logs if Enabled(May Affect The Speed)[%s].\n", GetBoolStateStr(bShowLogs));
 	PRINT(PrintType_NONE, " -output\tOutput Dir Path[Default: %s].\n","App_Starting_Path/");
@@ -119,8 +125,34 @@ extern "C" int main(int argc, char* argv[])
 		PrintUsage();
 		return EXIT_FAILURE;
 	}
+    for (int i = 1; i < argc; ++i) {
+        if (strcmp(argv[i], "--compile-lua") == 0 && i + 1 < argc) {
+            int st = LuaTool::CompileLua(uFile_Path, argv[i + 1]);
+            PRINT(PrintType_INFO, "CompileLua Status: %d -> %s", st, argv[i + 1]);
+            return st == 1 ? EXIT_SUCCESS : EXIT_FAILURE;
+        }
+        if (strcmp(argv[i], "--decompile-lua") == 0 && i + 1 < argc) {
+            int st = LuaTool::DecompileLua(uFile_Path, argv[i + 1]);
+            PRINT(PrintType_INFO, "DecompileLua Status: %d -> %s", st, argv[i + 1]);
+            return st == 1 ? EXIT_SUCCESS : EXIT_FAILURE;
+        }
+    }
 
-	int RetStatus = HandleRequest(uFile_Path, UserRequest::UNPACK_PAK);
-
-	return RetStatus;
+    UserRequest req = UserRequest::UNPACK_PAK;
+    for (int i = 1; i < argc; ++i) {
+        if (strcmp(argv[i], "--repack") == 0) { req = UserRequest::REPACK_PAK; break; }
+    }
+    if (req == UserRequest::REPACK_PAK && !g_OverrideDir) {
+        PRINT(PrintType_ERROR, "Repack requires --override <dir>");
+        return EXIT_FAILURE;
+    }
+    int RetStatus = 0;
+    if (req == UserRequest::REPACK_PAK) {
+        const char* out = uOutputPath ? uOutputPath : "repacked.pak";
+        RetStatus = Packer::RepackPakFile(uFile_Path, g_OverrideDir, out);
+        PRINT(PrintType_INFO, "Repack Status: %d -> %s", RetStatus, out);
+    } else {
+        RetStatus = HandleRequest(uFile_Path, UserRequest::UNPACK_PAK);
+    }
+    return RetStatus;
 }

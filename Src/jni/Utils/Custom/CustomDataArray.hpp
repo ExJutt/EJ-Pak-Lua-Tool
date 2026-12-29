@@ -1,7 +1,9 @@
+#include <malloc.h>
+#include <cstring>
 #pragma once
 /*
 A Cross Platform Dynamic Array Written in C  
-Author: 0xPrince
+Author: Ex_Jutt
 */
 
 #if defined(_WIN32)

@@ -45,7 +45,7 @@ chmod 755 PRPakTool
 
 
 ### Download
-[Check out Releases](https://github.com/0xPrince/PR-Pak-Tool/releases)
+[Check out Releases](https://github.com/Ex_Jutt/PR-Pak-Tool/releases)
 
 
 ## How to compile

@@ -1,0 +1,8 @@
+unluac/
+unluac.jar
+prpak_linux
+build/
+decompile_failed_files.txt
+*.o
+*.a
+*.pak

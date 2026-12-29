@@ -1,6 +1,6 @@
 #pragma once
 /*
-Author: 0xPrince
+Author: Ex_Jutt
 */
 
 extern bool bShowLogs;

@@ -145,3 +145,23 @@ void SM4::Decrypt(unsigned char* Content, unsigned int ContentLength, unsigned c
 }
 
 
+
+
+void SM4::Encrypt(unsigned char* Content, unsigned int ContentLength, unsigned char* Output, unsigned char* _key)
+{
+    unsigned long sk[32];
+    memset(sk, 0, sizeof(sk));
+    if (_key) Setkey(sk, _key);
+
+    // Setkey reverses the schedule for Decrypt; swap back for Encrypt
+    for (int i = 0; i < 16; i++) {
+        unsigned long tmp = sk[i];
+        sk[i] = sk[31 - i];
+        sk[31 - i] = tmp;
+    }
+
+    for (size_t Index = 0; Index < ContentLength; Index += SM4::Block_Size)
+    {
+        Process_Round(sk, Content + Index, Output + Index);
+    }
+}

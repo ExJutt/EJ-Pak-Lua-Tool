@@ -43,9 +43,12 @@ int Compression::UncompressMemory(CompressionFlags Flags,
 	{
 
 #if !defined(NO_ZSTD)
-		UncompressedLen = ZSTD_decompress(
-			UnCompressedMem->data(), UnCompressedMem->capacity(),
-			CompressedMem->data(), CompressedMem->size());
+                size_t zSrcSize = CompressedMem->size();
+                size_t zFrame = ZSTD_findFrameCompressedSize(CompressedMem->data(), zSrcSize);
+                if (!ZSTD_isError(zFrame)) zSrcSize = zFrame;
+                UncompressedLen = ZSTD_decompress(
+                        UnCompressedMem->data(), UnCompressedMem->capacity(),
+                        CompressedMem->data(), zSrcSize);
 
 		if (ZSTD_isError(UncompressedLen))
 		{

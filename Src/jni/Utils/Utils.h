@@ -1,8 +1,9 @@
+#include <cstring>
 #pragma once
 #include "../pch.h"
 
 /*
-Author: 0xPrince
+Author: Ex_Jutt
 */
 
 namespace Utils
@@ -200,7 +201,7 @@ namespace Utils
 		inline int CreateDir(const char* _Path)
 		{
 			_Path = FixNTPathLimit(_Path);
-			return __mkdir(_Path, 777);
+			return __mkdir(_Path, 0777);
 		}
 
 
